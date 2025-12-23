@@ -1,0 +1,105 @@
+{
+  "name": "claude-code-usage",
+  "displayName": "Claude Code Usage",
+  "description": "Shows Claude Code Usage in Status Bar- Session and Weekly Limits.",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.107.0"
+  },
+  "icon": "resources/icon.png",
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./out/extension.js",
+  "contributes": {
+    "icons": {
+      "claude-icon": {
+        "description": "Claude icon",
+        "default": {
+          "fontPath": "./resources/Glyphter.woff",
+          "fontCharacter": "\\005E"
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "claude-code-usage.refresh",
+        "title": "Refresh Claude Code Usage"
+      },
+      {
+        "command": "claude-code-usage.showMenu",
+        "title": "Claude Code Usage: Show Menu"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Code Usage",
+      "properties": {
+        "claudeCodeUsage.refreshInterval": {
+          "type": "number",
+          "default": 15,
+          "minimum": 1,
+          "description": "How often to refresh usage data (in minutes). Note: Lower values spawn Claude Code more frequently, which uses more tokens."
+        },
+        "claudeCodeUsage.labelFormat": {
+          "type": "string",
+          "default": "full",
+          "enum": ["full", "compact"],
+          "enumDescriptions": [
+            "Full labels (Session, Weekly)",
+            "Compact labels (S, W)"
+          ],
+          "description": "Label format for the status bar display."
+        },
+        "claudeCodeUsage.valueFormat": {
+          "type": "string",
+          "default": "percentage",
+          "enum": ["percentage", "bar"],
+          "enumDescriptions": [
+            "Show as percentage (e.g., 48%)",
+            "Show as mini progress bar (e.g., ▓▓▓▓░░░░)"
+          ],
+          "description": "How to display usage values in the status bar."
+        },
+        "claudeCodeUsage.showCurrentSession": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show current session usage in the status bar."
+        },
+        "claudeCodeUsage.showWeekly": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show weekly (all models) usage in the status bar."
+        },
+        "claudeCodeUsage.showSonnet": {
+          "type": "boolean",
+          "default": false,
+          "description": "Show weekly (Sonnet only) usage in the status bar."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test",
+    "postinstall": "chmod +x node_modules/node-pty/prebuilds/darwin-*/spawn-helper 2>/dev/null || true"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.107.0",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.48.1"
+  },
+  "dependencies": {
+    "node-pty": "^1.1.0",
+    "strip-ansi": "^6.0.1"
+  }
+}
