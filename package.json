@@ -3,6 +3,11 @@
   "displayName": "Claude Code Usage",
   "description": "Shows Claude Code Usage in Status Bar- Session and Weekly Limits.",
   "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ahinkle/vscode-claude-code-usage"
+  },
+  "license": "MIT",
   "engines": {
     "vscode": "^1.107.0"
   },
