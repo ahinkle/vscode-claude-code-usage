@@ -1,5 +1,7 @@
 # Claude Code Usage
 
+<img width="295" height="350" alt="Image" src="https://github.com/user-attachments/assets/2b98cf12-c1df-4dad-b9b9-9fe91895afd8" />
+
 A simple VSCode extension that shows your Claude Code usage limits for Claude Code monthly subscribers.
 
 MacOS Only - feel free to submit PRs for other OS support.
